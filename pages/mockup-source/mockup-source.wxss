@@ -1,0 +1,2 @@
+.source-tabs{white-space:nowrap;margin:25rpx 0}.source-tabs .chip{display:inline-block;margin-right:12rpx}
+.source-grid{display:grid;grid-template-columns:1fr 1fr;gap:18rpx;margin-top:24rpx}.source-card,.current-card{overflow:hidden}.source-photo,.source-art{width:100%;height:278rpx;background:#EEE6D7}.current-art{height:470rpx}.source-info{padding:20rpx}.source-name{font-size:26rpx;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:5rpx}.source-info .btn{margin-top:18rpx}.source-use{font-size:23rpx;color:var(--green);margin-top:14rpx}

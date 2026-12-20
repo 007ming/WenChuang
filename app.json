@@ -1,0 +1,31 @@
+{
+  "pages": [
+    "pages/index/index", "pages/patterns/patterns", "pages/studio/studio",
+    "pages/community/community", "pages/admin/admin", "pages/pattern-detail/pattern-detail",
+    "pages/preview/preview", "pages/mockup-source/mockup-source", "pages/works/works", "pages/community-detail/community-detail",
+    "pages/crop/crop", "pages/publish/publish", "pages/upload/upload", "pages/favorites/favorites", "pages/challenge/challenge"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#F7F3EA",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "纹创",
+    "backgroundColor": "#F7F3EA",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#70766B",
+    "selectedColor": "#983D35",
+    "backgroundColor": "#FFFCF5",
+    "borderStyle": "white",
+    "list": [
+      {"pagePath":"pages/index/index","text":"首页","iconPath":"images/tabbar/home.png","selectedIconPath":"images/tabbar/home_on.png"},
+      {"pagePath":"pages/patterns/patterns","text":"纹样库","iconPath":"images/tabbar/library.png","selectedIconPath":"images/tabbar/library_on.png"},
+      {"pagePath":"pages/studio/studio","text":"创作","iconPath":"images/tabbar/studio.png","selectedIconPath":"images/tabbar/studio_on.png"},
+      {"pagePath":"pages/community/community","text":"社区","iconPath":"images/tabbar/community.png","selectedIconPath":"images/tabbar/community_on.png"},
+      {"pagePath":"pages/admin/admin","text":"我的","iconPath":"images/tabbar/mine.png","selectedIconPath":"images/tabbar/mine_on.png"}
+    ]
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation":"sitemap.json"
+}

@@ -1,0 +1,2 @@
+.publish-art{height:520rpx;overflow:hidden;border-radius:16rpx;border:1rpx solid var(--line);margin:28rpx 0 14rpx}.count{text-align:right;margin-top:9rpx}.publish-btn{margin-top:30rpx}
+.publish-challenge{margin-top:20rpx;padding:20rpx;background:var(--green-soft);border:1rpx solid #C3CDB8;border-radius:10rpx;color:var(--green)}.publish-challenge view{font-size:27rpx;font-weight:600}.publish-challenge text{display:block;font-size:23rpx;margin-top:10rpx}.edit-challenge{text-align:right}

@@ -1,0 +1,23 @@
+.home{padding-top:20rpx}.home-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:28rpx}
+.brand{font-size:56rpx;line-height:1.05;font-family:"Songti SC","SimSun",serif;letter-spacing:7rpx;font-weight:700}
+.brand-stamp{font:bold 19rpx serif;color:#FFF5E7;background:var(--red);border-radius:4rpx;padding:5rpx 6rpx;letter-spacing:0;margin-left:10rpx;vertical-align:top}
+.brand-sub{font-size:20rpx;color:#888171;letter-spacing:2rpx;margin-top:10rpx}
+.upload-link{font-size:24rpx;color:var(--green);border:1rpx solid #B8C2AF;padding:14rpx 18rpx;border-radius:30rpx;background:#FBF9F1}
+.hero{position:relative;overflow:hidden;min-height:380rpx;border-radius:20rpx;border:1rpx solid #DED3C0;background:#EDE6D7}
+.hero-img{position:absolute;right:0;top:0;width:53%;height:100%}
+.hero::after{content:"";position:absolute;left:41%;top:0;width:20%;height:100%;background:linear-gradient(90deg,#EDE6D7,rgba(237,230,215,0))}
+.hero-copy{position:relative;z-index:2;width:58%;padding:36rpx 0 32rpx 32rpx}
+.hero-kicker{color:#987451;font-size:20rpx;letter-spacing:4rpx;margin-bottom:18rpx}
+.hero-title{font:600 50rpx/1.25 "Songti SC","SimSun",serif;letter-spacing:2rpx;color:#2C473A}
+.hero-desc{color:#706F60;font-size:22rpx;line-height:1.6;margin-top:18rpx}
+.hero-button{display:flex;justify-content:space-between;align-items:center;margin-top:26rpx;width:220rpx;background:var(--green);color:#fff9ed;font-size:24rpx;padding:14rpx 21rpx;border-radius:8rpx}
+.category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13rpx}
+.category-card{overflow:hidden;border:1rpx solid var(--line);border-radius:14rpx;background:var(--ivory)}
+.category-card image{width:100%;height:156rpx;object-fit:cover}
+.category-copy{padding:12rpx 12rpx 2rpx;display:flex;align-items:center;gap:8rpx}
+.category-name{font-size:26rpx;font-family:"Songti SC","SimSun",serif;font-weight:bold}
+.category-meta{color:#A0805F;font-size:19rpx;white-space:nowrap;margin-left:auto}
+.category-sub{display:block;padding:0 12rpx 15rpx;color:var(--muted);font-size:20rpx}
+.featured-scroll{white-space:nowrap}.featured-card{display:inline-block;width:232rpx;padding:12rpx 12rpx 16rpx;background:var(--ivory);border:1rpx solid var(--line);border-radius:14rpx;margin-right:14rpx;vertical-align:top}
+.featured-card image{width:100%;height:208rpx;border-radius:8rpx}.featured-name{font-size:24rpx;font-weight:600;overflow:hidden;text-overflow:ellipsis;margin:10rpx 0 2rpx}
+.post-grid{display:grid;grid-template-columns:1fr 1fr;gap:16rpx}.post-mini{overflow:hidden}.post-art{height:245rpx}.post-info{padding:18rpx;font-size:27rpx}

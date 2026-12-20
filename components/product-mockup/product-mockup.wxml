@@ -1,0 +1,15 @@
+<view class="mockup-shell">
+  <view class="photo-fallback {{rendered ? 'hide' : ''}}">
+    <image src="{{template}}" class="blank-product" mode="aspectFill"/>
+    <view class="fallback-print" style="{{printStyle}}">
+      <view class="fallback-group" style="{{groupStyle}}">
+        <view wx:for="{{items}}" wx:key="key" class="fallback-item {{item.ghost ? 'ghost' : ''}}" style="{{item.style}}"><image src="{{item.img}}" mode="{{item.cropMode}}" style="{{item.imageStyle}}"/></view>
+      </view>
+    </view>
+  </view>
+  <canvas id="mockupCanvas" type="2d" class="mockup-canvas {{rendered ? 'visible' : ''}}"/>
+  <canvas id="artCanvas" type="2d" class="scratch-canvas"/>
+  <canvas id="scratchCanvas" type="2d" class="scratch-canvas"/>
+  <view wx:if="{{rendering}}" class="render-state">正在更新实物效果…</view>
+  <view wx:elif="{{error}}" class="render-error" catchtap="retry">{{error}} · 点击重试</view>
+</view>

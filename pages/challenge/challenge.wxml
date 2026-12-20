@@ -1,0 +1,5 @@
+<view class="page-wrap">
+  <view class="page-title">创意挑战</view><view class="subtitle">以纹为题，与纹友共创</view>
+  <view wx:if="{{loading}}" class="state">加载挑战中…</view>
+  <view class="challenge-card card" wx:for="{{list}}" wx:key="id"><view class="challenge-top"><text class="tag">{{item.hot ? '热门挑战' : '创作挑战'}}</text><text class="muted">{{item.joinCount}} 人参与</text></view><view class="challenge-title">{{item.title}}</view><view class="challenge-desc">{{item.desc}}</view><view class="progress"><view style="width:{{item.progress}}%"></view></view><view class="challenge-foot"><text class="muted">{{item.progress}}%</text><view class="btn btn-ghost btn-small" data-id="{{item.id}}" bindtap="join">{{item.joined ? '继续挑战' : '参与挑战'}}</view></view></view>
+</view>

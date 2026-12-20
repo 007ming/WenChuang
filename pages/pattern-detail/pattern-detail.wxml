@@ -1,0 +1,22 @@
+<view class="page-wrap detail">
+  <view wx:if="{{loading && !item}}" class="state">正在载入纹样…</view>
+  <view wx:elif="{{error && !item}}" class="state error" bindtap="load">{{error}} · 点击重试</view>
+  <block wx:if="{{item}}">
+    <view class="detail-image" bindtap="previewImage"><image src="{{item.viewImg}}" mode="aspectFit"/><view class="zoom">查看大图 ↗</view></view>
+    <view class="detail-heading"><view><text class="tag">{{item.cat}}</text><view class="detail-name">{{item.name}}</view><view class="subtitle">{{item.sourceLabel}}</view></view><view class="detail-heart {{item.favorited ? 'saved' : ''}}" bindtap="favorite">{{item.favorited ? '♥' : '♡'}}</view></view>
+    <view class="card about">
+      <view class="section-title">纹样小百科</view>
+      <block wx:if="{{item.knowledge}}">
+        <view class="knowledge-motif">{{item.knowledge.motif}}</view>
+        <view class="knowledge-section"><text class="knowledge-label">纹样特征</text><view class="description">{{item.knowledge.visual}}</view></view>
+        <view wx:if="{{item.knowledge.meaning}}" class="knowledge-section"><text class="knowledge-label">文化寓意</text><view class="description">{{item.knowledge.meaning}}</view></view>
+        <view wx:if="{{item.knowledge.origin}}" class="knowledge-section"><text class="knowledge-label">工艺与来源</text><view class="description">{{item.knowledge.origin}}</view></view>
+        <view wx:if="{{item.source === 'user' && item.desc}}" class="knowledge-section"><text class="knowledge-label">上传者介绍</text><view class="description">{{item.desc}}</view></view>
+        <view wx:if="{{item.knowledge.sources.length}}" class="knowledge-section"><text class="knowledge-label">参考资料</text><view wx:for="{{item.knowledge.sources}}" wx:key="url" class="knowledge-source" data-url="{{item.url}}" bindtap="copySource"><text>{{item.title}}</text><text>复制链接 ›</text></view></view>
+        <view class="provenance">{{item.knowledge.provenance}}</view>
+      </block>
+      <view wx:else class="description">{{item.desc || '暂无相关科普介绍'}}</view>
+    </view>
+    <view wx:if="{{item.source !== 'user'}}" class="btn btn-ghost" style="margin-top:24rpx" bindtap="crop">裁取局部纹样</view><view class="bottom-actions"><view class="btn btn-ghost" bindtap="favorite">{{item.favorited ? '已收藏' : '收藏素材'}}</view><view class="btn btn-primary" bindtap="useIt">用于创作 ↗</view></view>
+  </block>
+</view>

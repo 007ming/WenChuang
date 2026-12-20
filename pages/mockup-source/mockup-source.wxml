@@ -1,0 +1,23 @@
+<view class="page-wrap">
+  <view class="page-title">选择图案</view><view class="subtitle">将组合设计、上传图片或收藏纹样应用到实物。</view>
+  <scroll-view scroll-x class="source-tabs"><view wx:for="{{tabs}}" wx:key="key" class="chip {{tab === item.key ? 'on' : ''}}" data-key="{{item.key}}" bindtap="select">{{item.name}}</view></scroll-view>
+  <block wx:if="{{tab === 'current'}}">
+    <view wx:if="{{current && current.elements.length}}" class="card current-card">
+      <view class="current-art"><design-art design="{{current}}"/></view><view class="source-info"><view class="source-name">当前组合设计</view><text class="muted">{{current.elements.length}} 个纹样</text><view class="btn btn-primary" bindtap="current">使用当前图案</view></view>
+    </view>
+    <view wx:else class="empty-state"><view class="empty-title">暂无组合设计</view><text>也可以从上传素材或收藏中选择一张图案。</text></view>
+  </block>
+  <block wx:else>
+    <view wx:if="{{tab === 'upload'}}" class="btn btn-ghost" bindtap="upload">＋ 上传新图片</view>
+    <view wx:if="{{loading}}" class="state">正在加载图案…</view>
+    <view wx:elif="{{error}}" class="empty-state"><view class="empty-title">{{error}}</view><view class="btn btn-ghost btn-small" bindtap="load">重试</view><view class="btn btn-primary btn-small" bindtap="login">去登录</view></view>
+    <view wx:elif="{{!list.length}}" class="empty-state">这里还没有可用图案。</view>
+    <view wx:else class="source-grid">
+      <view class="card source-card" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" bindtap="choose">
+        <image wx:if="{{tab === 'upload' || tab === 'material'}}" class="source-photo" src="{{item.viewThumb}}" mode="aspectFill"/>
+        <view wx:else class="source-art"><design-art design="{{item.design}}" fallback="{{item.img}}"/></view>
+        <view class="source-info"><view class="source-name">{{item.name || item.label}}</view><text class="muted">{{item.cat || item.source}}</text><view class="source-use">使用图案 ›</view></view>
+      </view>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,6 @@
+.pc { background: var(--card); border: 1rpx solid var(--line); border-radius: 16rpx; overflow: hidden; }
+.pic { height: 200rpx; background: radial-gradient(circle, #1B3A56, #0B1A27); display: flex; align-items: center; justify-content: center; }
+.pic image { width: 120rpx; height: 120rpx; border-radius: 50%; border: 2rpx solid var(--gold-dim); }
+.meta { padding: 16rpx; }
+.name { display: block; font-size: 26rpx; color: var(--gold-bright); }
+.sub { display: block; font-size: 20rpx; color: var(--ink-2); margin-top: 6rpx; }

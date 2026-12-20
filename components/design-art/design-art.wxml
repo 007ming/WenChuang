@@ -1,0 +1,8 @@
+<view class="art">
+  <image wx:if="{{previewUrl}}" class="mockup-photo" src="{{previewUrl}}" mode="aspectFit"/>
+  <view wx:elif="{{items.length}}" class="art-group" style="{{groupStyle}}">
+    <view wx:for="{{items}}" wx:key="key" class="art-item {{item.ghost ? 'ghost' : ''}}" style="{{item.style}}"><image src="{{item.img}}" style="{{item.imageStyle}}" mode="{{item.cropMode}}"/></view>
+  </view>
+  <image wx:elif="{{fallbackUrl}}" class="fallback" src="{{fallbackUrl}}" mode="aspectFit"/>
+  <text wx:else class="placeholder">纹创</text>
+</view>

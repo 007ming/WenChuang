@@ -1,0 +1,9 @@
+<view class="page-wrap">
+  <view class="page-title">裁取局部纹样</view><view class="subtitle">移动选区并调整大小，将图片中的局部元素加入画布。</view>
+  <view wx:if="{{loading}}" class="state">加载图片中…</view><view wx:elif="{{error}}" class="state error">{{error}}</view>
+  <block wx:if="{{item}}">
+    <view class="crop-photo"><image src="{{item.viewImg}}" mode="scaleToFill"/><view class="crop-frame" style="{{frameStyle}}" catchtouchstart="start" catchtouchmove="move" catchtouchend="end"><view class="crop-corner top-left"></view><view class="crop-corner top-right"></view><view class="crop-corner bottom-left"></view><view class="crop-corner bottom-right"></view></view></view>
+    <view class="crop-settings"><view class="setting-row"><text>选区大小</text><text>{{size}}%</text></view><slider min="20" max="100" value="{{size}}" bindchanging="resize" bindchange="resize" activeColor="#36584B" backgroundColor="#DCD2C0" block-color="#36584B"/></view>
+    <view class="actions"><view class="btn btn-ghost" bindtap="reset">选取整张图</view><view class="btn btn-primary" bindtap="use">加入创作</view></view>
+  </block>
+</view>

@@ -1,0 +1,17 @@
+<view class="page-wrap post-detail">
+  <view wx:if="{{loading && !post}}" class="state">加载作品中…</view><view wx:elif="{{error}}" class="state error" bindtap="load">{{error}} · 点击重试</view>
+  <block wx:if="{{post}}">
+    <view class="author-row"><view class="avatar">{{post.avatar}}</view><view class="author-name">{{post.author}}</view><text wx:if="{{post.mine}}" class="remove" bindtap="remove">撤回作品</text></view>
+    <view class="detail-art"><design-art design="{{post.design}}" preview="{{post.previewUrl}}"/></view>
+    <view wx:if="{{post.challengeTitle}}" class="post-challenge" bindtap="seeChallenge">创意挑战 · {{post.challengeTitle}} ›</view><view class="post-title">{{post.title}}</view><view wx:if="{{post.design.sourceAttribution}}" class="muted">{{post.design.sourceAttribution}}</view><view wx:if="{{post.caption}}" class="caption">{{post.caption}}</view>
+    <view class="reaction-row"><view class="{{post.liked ? 'reacted' : ''}}" data-kind="like" bindtap="react"><text>{{post.liked ? '♥' : '♡'}}</text> {{post.likeCount}} 点赞</view><view class="{{post.favorited ? 'reacted' : ''}}" data-kind="favorite" bindtap="react"><text>{{post.favorited ? '★' : '☆'}}</text> {{post.favoriteCount}} 收藏</view></view>
+    <view class="section-head"><view class="section-title">创作使用的素材</view><text class="muted">{{post.materials.length}} 枚</text></view>
+    <view class="used-list">
+      <view class="used-card card" wx:for="{{post.materials}}" wx:key="id"><image src="{{item.viewThumb}}" mode="aspectFill" data-id="{{item.id}}" bindtap="openMaterial"/><view class="used-info" data-id="{{item.id}}" bindtap="openMaterial"><view>{{item.name}}</view><text class="muted">{{item.cat}} · 点击使用</text></view><view class="used-fav {{item.favorited ? 'active' : ''}}" bindtap="favoriteMaterial" data-id="{{item.id}}">{{item.favorited ? '♥ 已收藏' : '♡ 收藏'}}</view></view>
+    </view>
+    <view class="section-head"><view class="section-title">纹友评论</view><text class="muted">{{post.commentCount}} 条</text></view>
+    <view wx:if="{{!post.comments.length}}" class="empty-state">还没有评论，分享你的想法吧。</view>
+    <view wx:else class="comment-list"><view class="comment-row" wx:for="{{post.comments}}" wx:key="id"><view class="comment-avatar">{{item.avatar}}</view><view class="comment-content"><view class="comment-author">{{item.author}}</view><view>{{item.content}}</view></view></view></view>
+    <view class="comment-bar"><input placeholder="说说你的灵感…" value="{{comment}}" bindinput="input" maxlength="280" confirm-type="send" bindconfirm="send"/><view class="btn btn-primary btn-small" bindtap="send">{{sending ? '发送中' : '发送'}}</view></view>
+  </block>
+</view>

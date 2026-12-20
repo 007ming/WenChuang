@@ -1,0 +1,10 @@
+.mockup-shell{width:100%;height:100%;position:relative;background:#EDE6D7;overflow:hidden}
+.photo-fallback,.mockup-canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+.blank-product{width:100%;height:100%}.photo-fallback.hide{visibility:hidden}
+.mockup-canvas{opacity:0;pointer-events:none}.mockup-canvas.visible{opacity:1}
+.scratch-canvas{position:absolute;width:1px;height:1px;left:-3000px;top:0;opacity:0;pointer-events:none}
+.fallback-print{position:absolute;overflow:hidden;mix-blend-mode:multiply}.fallback-group{position:absolute;width:100%;height:100%}
+.fallback-item{position:absolute;width:46%;height:46%;overflow:hidden}.fallback-item image{width:100%;height:100%}.fallback-item.ghost{opacity:.7}
+.render-state,.render-error{position:absolute;bottom:16rpx;left:18rpx;right:18rpx;padding:10rpx 14rpx;background:rgba(255,252,246,.9);border-radius:8rpx;color:#536759;font-size:20rpx;text-align:center}
+.render-error{color:#983D35}
+:host{display:block;width:100%;height:100%}

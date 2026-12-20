@@ -1,0 +1,37 @@
+<view class="studio-page">
+  <view class="studio-header"><view><view class="page-title">创作工坊</view><view class="subtitle">选纹样，调构图，自由搭配</view></view><view class="btn btn-ghost btn-small" bindtap="newDesign">＋ 新建</view></view>
+  <view wx:if="{{challenge}}" class="studio-challenge"><view><text>挑战 · {{challenge.title}}</text><view>{{challenge.rule}}</view></view><text bindtap="leaveChallenge">退出 ›</text></view>
+  <view wx:if="{{loading || loadError}}" class="state {{loadError ? 'error' : ''}}"><text>{{loading ? loadStatus : loadError}}</text><text wx:if="{{loadError}}" bindtap="loadResources"> · 重试</text></view>
+  <view class="canvas-shell">
+    <view class="canvas-top"><text>设计画布</text><text bindtap="showMeaning">{{selectedName || '选择纹样'}} · {{count}}/{{maxElements}}</text></view>
+    <view class="canvas">
+      <view class="canvas-cross cross-x"></view><view class="canvas-cross cross-y"></view>
+      <block wx:for="{{items}}" wx:key="key">
+        <view wx:if="{{item.ghost}}" class="canvas-item ghost" style="{{item.style}}"><image src="{{item.img}}" style="{{item.imageStyle}}" mode="{{item.cropMode}}"/></view>
+        <view wx:else class="canvas-item {{item.selected ? 'selected' : ''}}" data-id="{{item.id}}" bindtap="selectItem" catchtouchstart="onTouchStart" catchtouchmove="onTouchMove" catchtouchend="onTouchEnd" style="{{item.style}}"><image src="{{item.img}}" style="{{item.imageStyle}}" mode="{{item.cropMode}}"/></view>
+      </block>
+      <view wx:if="{{!count}}" class="canvas-empty">从下方选取纹样，开始创作</view>
+    </view>
+    <view class="canvas-foot"><text>点击选中 · 拖动调整位置</text><text bindtap="showMeaning">查看纹样 ›</text></view>
+  </view>
+  <view class="transform-bar"><view data-op="minus" bindtap="op"><text class="tool-icon">−</text><text>缩小</text></view><view data-op="plus" bindtap="op"><text class="tool-icon">＋</text><text>放大</text></view><view data-op="rot" bindtap="op"><text class="tool-icon">↻</text><text>旋转</text></view><view data-op="flip" bindtap="op"><text class="tool-icon">⇋</text><text>镜像</text></view><view data-op="reset" bindtap="op"><text class="tool-icon">⌂</text><text>重置</text></view><view data-op="delete" bindtap="op"><text class="tool-icon">×</text><text>删除</text></view></view>
+  <view class="tool-panel card">
+    <view class="tool-tabs"><view class="{{tool === 'elem' ? 'on' : ''}}" data-t="elem" bindtap="setTool">纹样素材</view><view class="{{tool === 'pal' ? 'on' : ''}}" data-t="pal" bindtap="setTool">传统配色</view><view class="{{tool === 'comp' ? 'on' : ''}}" data-t="comp" bindtap="setTool">构图方式</view></view>
+    <block wx:if="{{tool === 'elem'}}">
+      <view class="category-bar"><scroll-view scroll-x class="category-scroll"><view wx:for="{{categories}}" wx:key="*this" class="chip {{category === item ? 'on' : ''}}" data-cat="{{item}}" bindtap="setCategory">{{item}}</view></scroll-view><text class="panel-link" bindtap="browseLibrary">全部 ›</text></view>
+      <view class="material-search"><input placeholder="搜索素材" value="{{search}}" bindinput="searchInput"/><text bindtap="uploadMaterial">＋ 上传素材</text></view>
+      <scroll-view scroll-x class="material-strip">
+        <view wx:for="{{available}}" wx:key="id" class="material-option" data-id="{{item.id}}" bindtap="pickElement"><image src="{{item.viewThumb}}" mode="aspectFill"/><text>{{item.name}}</text></view>
+        <view wx:if="{{matched > available.length}}" class="more-material" bindtap="moreMaterials">查看更多 · {{matched - available.length}} 枚</view>
+      </scroll-view>
+      <view wx:if="{{!available.length && !loading}}" class="state">没有匹配的素材</view>
+    </block>
+    <scroll-view wx:elif="{{tool === 'pal'}}" scroll-x class="palette-strip">
+      <view class="palette-option {{palIndex === index ? 'on' : ''}}" wx:for="{{palettes}}" wx:key="name" data-i="{{index}}" bindtap="pickPalette"><view class="color-dot" style="background:{{item.color}}"></view><text>{{item.name}}</text></view>
+    </scroll-view>
+    <view wx:else class="comp-list">
+      <view class="comp-option {{comp === item.key ? 'on' : ''}}" wx:for="{{comps}}" wx:key="key" data-k="{{item.key}}" bindtap="pickComp"><view class="comp-symbol {{item.key}}"><view></view><view></view><view></view><view></view></view><text>{{item.name}}</text></view>
+    </view>
+  </view>
+  <view class="studio-bottom"><view class="btn btn-ghost" bindtap="browseLibrary">纹样库</view><view class="btn btn-primary" bindtap="openMockup">实物效果 ↗</view></view>
+</view>

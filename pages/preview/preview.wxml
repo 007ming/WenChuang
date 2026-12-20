@@ -1,0 +1,28 @@
+<view class="page-wrap preview">
+  <view class="page-title">实物效果工坊</view><view class="subtitle">把你的纹样印到不同材质的物件上</view>
+  <view class="source-card card"><view><text class="muted">当前图案</text><view class="source-name">{{design ? sourceLabel : '请选择一个图案'}}</view><text wx:if="{{design}}" class="muted">{{design.elements.length}} 个纹样元素</text></view><view class="btn btn-ghost btn-small" bindtap="chooseSource">{{design ? '更换图案' : '选择图案'}} ›</view></view>
+  <view wx:if="{{challenge}}" class="challenge-note"><view>{{challenge.title}}</view><text>{{challenge.rule}}</text></view>
+  <view class="section-head"><view class="section-title">选择实物</view><text class="muted">{{products.length}} 种载体</text></view>
+  <scroll-view scroll-x class="mockup-products">
+    <view wx:for="{{products}}" wx:key="key" class="product-card {{product === item.key ? 'on' : ''}}" data-k="{{item.key}}" bindtap="pickProduct">
+      <image src="{{item.template}}" mode="aspectFill"/><view class="product-label">{{item.name}}</view>
+    </view>
+  </scroll-view>
+  <view class="mockup-stage card">
+    <view class="mockup-stage-top"><view><view class="mockup-title">{{profile.name}}</view><text class="material-tag">{{profile.material}}</text></view><text class="section-link" bindtap="viewLarge" wx:if="{{renderReady}}">查看大图 ↗</text></view>
+    <view class="mockup-canvas-wrap" catchtouchstart="onTouchStart" catchtouchmove="onTouchMove" catchtouchend="onTouchEnd">
+      <product-mockup wx:if="{{design}}" id="mockup" design="{{design}}" bind:renderstate="onRenderState"/>
+      <view wx:else class="blank-stage"><image src="{{profile.template}}" mode="aspectFill"/><view class="blank-action btn btn-primary btn-small" bindtap="chooseSource">选择图案，预览印花</view></view>
+    </view>
+    <view class="material-description">{{profile.description}}</view>
+  </view>
+  <block wx:if="{{design}}">
+    <view class="preview-tools"><text>拖动调整印花位置</text><view data-op="minus" bindtap="adjust">−</view><view data-op="plus" bindtap="adjust">＋</view><view data-op="reset" bindtap="adjust">重置</view></view>
+    <view class="size-info">当前比例 {{design.carrier.scale}}× · 印花仅在可用表面显示</view>
+    <view class="section-head"><view class="section-title">印花配色</view><text class="section-link" bindtap="goStudio">{{sourceType === 'current' ? '返回创作' : '用于创作'}} ›</text></view>
+    <view wx:if="{{loading || loadError}}" class="state" bindtap="loadPalettes">{{loading ? '加载中…' : loadError}}</view>
+    <scroll-view scroll-x class="palette-list"><view class="palette {{pal === index ? 'on' : ''}}" wx:for="{{palettes}}" wx:key="name" data-i="{{index}}" bindtap="pickPal"><view style="background:{{item.color}}"></view><text>{{item.name}}</text></view></scroll-view>
+    <view class="actions"><view class="btn btn-ghost" bindtap="viewLarge">查看效果图</view><view class="btn btn-primary" bindtap="saveWork">{{saving ? '保存中…' : '保存作品'}}</view></view>
+    <view wx:if="{{lastSaved}}" class="actions"><view class="btn btn-ghost" bindtap="poster">生成海报</view><view class="btn btn-red" bindtap="publish">发布到社区</view></view>
+  </block>
+</view>

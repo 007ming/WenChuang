@@ -1,0 +1,7 @@
+<view class="pc" bindtap="onTap">
+  <view class="pic"><image src="{{pattern.img}}" mode="aspectFit" /></view>
+  <view class="meta">
+    <text class="name">{{pattern.name}}</text>
+    <text class="sub">{{pattern.dynasty}} · {{pattern.cat}}</text>
+  </view>
+</view>

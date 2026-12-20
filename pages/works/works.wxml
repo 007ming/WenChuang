@@ -1,0 +1,9 @@
+<view class="page-wrap works">
+  <view class="works-head"><view><view class="page-title">{{publishMode ? '选择发布作品' : '个人作品库'}}</view><view class="subtitle">共 {{works.length}} 件创作</view></view><view class="btn btn-ghost btn-small" bindtap="goStudio">＋ 创作</view></view>
+  <view wx:if="{{loading}}" class="state">加载作品中…</view><view wx:elif="{{loadError}}" class="state error" bindtap="loadWorks">{{loadError}} · 重试</view>
+  <view wx:elif="{{!logged}}" class="empty-state"><view class="empty-title">登录后查看作品</view><view class="btn btn-primary btn-small" bindtap="goLogin">去登录</view></view>
+  <view wx:elif="{{!works.length}}" class="empty-state"><view class="empty-title">还没有作品</view><view class="btn btn-primary btn-small" bindtap="goStudio">开始创作</view></view>
+  <view wx:else class="works-grid">
+    <view class="work-card card" wx:for="{{works}}" wx:key="id"><view class="work-art" data-id="{{item.id}}" bindtap="detail"><design-art design="{{item.design}}" preview="{{item.previewUrl}}" fallback="{{item.img}}"/></view><view class="work-text"><view class="work-name">{{item.name}}</view><view class="muted">{{item.product}} · {{item.pal}}</view></view><view class="work-actions"><text data-id="{{item.id}}" bindtap="detail">编辑</text><text data-id="{{item.id}}" bindtap="publish">发布社区 ›</text></view></view>
+  </view>
+</view>

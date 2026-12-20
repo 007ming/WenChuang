@@ -1,0 +1,23 @@
+const {request}=require('../utils/request.js')
+module.exports={
+  login:(code,demoName)=>request({url:'/auth/login',method:'POST',data:{code,demoName}}),
+  getPatterns:(cat='全部',source='',search='')=>request({url:'/patterns',data:{cat,source,search}}),
+  getPatternDetail:id=>request({url:'/patterns/'+encodeURIComponent(id)}),
+  getChallenges:()=>request({url:'/challenges'}),
+  getElements:()=>request({url:'/elements'}),
+  getPalettes:()=>request({url:'/palettes'}),
+  saveWork:data=>request({url:'/works',method:'POST',data}),
+  getWorks:()=>request({url:'/works'}),
+  joinChallenge:id=>request({url:'/challenges/join',method:'POST',data:{id}}),
+  createPoster:workId=>request({url:'/poster',method:'POST',data:{workId}}),
+  favoriteMaterial:(id,favorited)=>request({url:'/materials/favorite',method:'POST',data:{id,favorited}}),
+  getFavoriteMaterials:()=>request({url:'/materials/favorites'}),
+  getMyMaterials:()=>request({url:'/materials/mine'}),
+  uploadMaterial:data=>request({url:'/materials/upload',method:'POST',data,timeout:60000}),
+  getCommunity:(filter='',challengeId='')=>request({url:'/community',data:filter==='favorite'?{favorite:1}:filter==='mine'?{mine:1}:filter==='challenge'?{challengeId}:{}}),
+  getPost:id=>request({url:'/community/'+id}),
+  publishWork:data=>request({url:'/community/publish',method:'POST',data}),
+  react:(id,kind,active)=>request({url:'/community/'+id+'/'+kind,method:'POST',data:{active}}),
+  comment:(id,content)=>request({url:'/community/'+id+'/comments',method:'POST',data:{content}}),
+  unpublish:id=>request({url:'/community/'+id,method:'DELETE'})
+}

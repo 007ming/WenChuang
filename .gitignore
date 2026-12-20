@@ -1,0 +1,16 @@
+server/.env
+server/.npm-cache/
+server/node_modules/
+server/data/
+project.private.config.json
+*.log
+
+.env
+node_modules/
+*.sqlite*
+*.db
+*.pem
+*.key
+.DS_Store
+Thumbs.db
+deliverables/

@@ -1,0 +1,10 @@
+<view class="page-wrap">
+  <view class="page-title">分享你的创作</view><view class="subtitle">发布后，纹友可以点赞、评论和收藏你使用的素材。</view>
+  <view wx:if="{{loading}}" class="state">加载作品中…</view><view wx:elif="{{error}}" class="state error" bindtap="load">{{error}} · 点击重试</view>
+  <block wx:if="{{work}}">
+    <view wx:if="{{challenge}}" class="publish-challenge"><view>参与挑战 · {{challenge.title}}</view><text>{{challenge.rule}}</text><text class="edit-challenge" bindtap="editWork">返回创作调整 ›</text></view><view class="publish-art"><design-art design="{{work.design}}" preview="{{work.previewUrl}}"/></view>
+    <label class="form-label">作品标题</label><input class="field" maxlength="80" value="{{title}}" bindinput="title" placeholder="为作品取个名字"/>
+    <label class="form-label">创作故事</label><textarea class="field" maxlength="500" value="{{caption}}" bindinput="caption" placeholder="分享搭配灵感、设计思路或你的纹样故事…"/>
+    <view class="muted count">{{caption.length}} / 500 <text wx:if="{{challenge && challenge.id === 'c2'}}"> · 挑战说明有效字数 {{captionCount}} / 至少 200</text></view><view class="btn btn-primary publish-btn" bindtap="publish">{{publishing ? '发布中…' : '发布到社区'}}</view>
+  </block>
+</view>

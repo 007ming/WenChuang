@@ -1,0 +1,16 @@
+<view class="page-wrap library">
+  <view class="library-head"><view><view class="page-title">纹样库</view><view class="subtitle">从传统纹样中寻找创作灵感</view></view><view class="btn btn-ghost btn-small" bindtap="upload">＋ 上传</view></view>
+  <view class="search-box"><text class="search-icon">⌕</text><input placeholder="搜索纹样、寓意或地域" value="{{search}}" bindinput="input" bindconfirm="search" confirm-type="search"/><text wx:if="{{search}}" bindtap="clearSearch">×</text><text class="search-action" bindtap="search">搜索</text></view>
+  <scroll-view scroll-x class="filter-row"><view wx:for="{{filters}}" wx:key="*this" class="chip {{filter === item ? 'on' : ''}}" data-cat="{{item}}" bindtap="filter">{{item}}</view></scroll-view>
+  <view class="source-row"><view class="{{source === '' ? 'active' : ''}}" data-src="" bindtap="source">全部素材</view><view class="{{source === 'user' ? 'active' : ''}}" data-src="user" bindtap="source">用户共享</view><view class="{{source === 'favorites' ? 'active' : ''}}" data-src="favorites" bindtap="source">我的收藏</view><text class="total">{{count}} 枚</text></view>
+  <view wx:if="{{loading}}" class="state">正在载入素材…</view>
+  <view wx:elif="{{error}}" class="state error" bindtap="search">{{error}} · 点击重试</view>
+  <view wx:elif="{{!visible.length}}" class="empty-state"><view class="empty-title">暂时没有纹样</view><text>试试其他分类，或上传你的素材。</text><view class="btn btn-ghost btn-small" bindtap="upload">上传素材</view></view>
+  <view wx:else class="material-grid">
+    <view class="material-card card" wx:for="{{visible}}" wx:key="id">
+      <view class="material-photo" data-id="{{item.id}}" bindtap="open"><image src="{{item.viewThumb}}" mode="aspectFill"/><text class="category-label">{{item.cat}}</text></view>
+      <view class="material-bottom"><view class="material-text" data-id="{{item.id}}" bindtap="open"><view class="material-name">{{item.name}}</view><view class="material-source">{{item.sourceLabel}}</view></view><text class="heart {{item.favorited ? 'saved' : ''}}" data-id="{{item.id}}" catchtap="favorite">{{item.favorited ? '♥' : '♡'}}</text></view>
+    </view>
+  </view>
+  <view wx:if="{{count > visible.length}}" class="state" bindtap="more">继续加载 {{count - visible.length}} 枚纹样 ›</view>
+</view>

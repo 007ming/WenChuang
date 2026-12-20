@@ -1,0 +1,17 @@
+{
+    "name":  "wenchuang-backend",
+    "version":  "2.0.0",
+    "private":  true,
+    "description":  "纹创课程原型后端",
+    "main":  "server.js",
+    "engines":  {
+                    "node":  "\u003e=22.13.0"
+                },
+    "scripts":  {
+                    "start":  "node server.js",
+                    "test":  "node --test ../tests/design.test.js ../tests/service.test.js ../tests/page-flow.test.js ../tests/community.test.js ../tests/community-pages.test.js ../tests/challenge-education.test.js ../tests/mockup.test.js ../tests/offline-materials.test.js"
+                },
+    "optionalDependencies":  {
+                                 "mysql2":  "^3.12.0"
+                             }
+}

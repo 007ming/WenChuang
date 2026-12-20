@@ -1,0 +1,13 @@
+<view class="page-wrap upload">
+  <view class="page-title">上传素材</view><view class="subtitle">把整理好的纹样分享给其他创作者</view>
+  <view class="upload-area" bindtap="choose">
+    <image wx:if="{{file}}" src="{{file}}" mode="aspectFit"/><block wx:else><view class="upload-plus">＋</view><view>选择纹样图片</view><text class="muted">JPG / PNG，最大 5MB</text></block><view wx:if="{{file}}" class="replace">更换图片</view>
+  </view>
+  <label class="form-label">素材名称</label><input class="field" placeholder="例如：如意盘扣" maxlength="60" value="{{name}}" bindinput="name"/>
+  <label class="form-label">所属分类</label><picker mode="selector" range="{{categories}}" value="{{category}}" bindchange="category"><view class="field picker">{{categories[category]}} <text>›</text></view></picker>
+  <label class="form-label">素材说明（选填）</label><textarea class="field" placeholder="介绍素材的来源、特点或创作方式" maxlength="280" value="{{desc}}" bindinput="desc"/>
+  <label class="form-label">纹样寓意（选填）</label><textarea class="field" placeholder="介绍纹样的含义，或注明自己的创作寓意" maxlength="280" value="{{meaning}}" bindinput="meaning"/>
+  <label class="form-label">来源与工艺（选填）</label><textarea class="field" placeholder="是自己设计的，或来自哪里、哪种工艺？" maxlength="280" value="{{origin}}" bindinput="origin"/>
+  <view class="sharing-note">上传后会作为用户共享素材展示在纹样库，其他用户可以使用和收藏。</view>
+  <view class="btn btn-primary upload-btn" bindtap="upload">{{uploading ? '正在上传…' : '上传并共享素材'}}</view>
+</view>

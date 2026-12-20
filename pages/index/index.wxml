@@ -1,0 +1,30 @@
+<view class="page-wrap home">
+  <view class="home-heading"><view><view class="brand">纹创<text class="brand-stamp">纹</text></view><view class="brand-sub">传统纹样 · 当代创作</view></view><view class="upload-link" bindtap="upload">＋ 上传素材</view></view>
+  <view class="hero">
+    <image class="hero-img" src="/images/featured/hero.jpg" mode="aspectFill"/>
+    <view class="hero-copy"><view class="hero-kicker">一纹一世界</view><view class="hero-title">以纹为笔<view>织出新意</view></view><view class="hero-desc">盘扣 · 织锦 · 刺绣 · 将传统纹样融入你的设计</view><view class="hero-button" bindtap="goStudio">开始创作 <text>↗</text></view></view>
+  </view>
+  <view class="section-head"><view class="section-title">纹样馆藏</view><text class="section-link" bindtap="goLibrary">全部素材 ›</text></view>
+  <view class="category-grid">
+    <view class="category-card" wx:for="{{categories}}" wx:key="name" data-cat="{{item.name}}" bindtap="goCategory">
+      <image src="{{item.img}}" mode="aspectFill"/><view class="category-copy"><text class="category-name">{{item.name}}</text><text class="category-meta">{{item.count}} 枚</text></view>
+      <text class="category-sub">{{item.subtitle}}</text>
+    </view>
+  </view>
+  <view class="section-head"><view class="section-title">精选纹样</view><text class="section-link" bindtap="goLibrary">探索更多 ›</text></view>
+  <view wx:if="{{error}}" class="state error" bindtap="load">{{error}} · 点击重试</view>
+  <view wx:elif="{{loading}}" class="state">正在加载馆藏…</view>
+  <scroll-view wx:else scroll-x class="featured-scroll">
+    <view class="featured-card" wx:for="{{featured}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+      <image src="{{item.viewThumb}}" mode="aspectFill"/><view class="featured-name">{{item.name}}</view><text class="muted">{{item.cat}}</text>
+    </view>
+  </scroll-view>
+  <view class="section-head"><view class="section-title">纹友社区</view><text class="section-link" bindtap="goCommunity">去社区 ›</text></view>
+  <view wx:if="{{posts.length}}" class="post-grid">
+    <view class="post-mini card" wx:for="{{posts}}" wx:key="id" data-id="{{item.id}}" bindtap="goPost">
+      <view class="post-art"><design-art design="{{item.design}}" preview="{{item.previewUrl}}"/></view>
+      <view class="post-info"><view>{{item.title}}</view><text class="muted">{{item.author}} · ♡ {{item.likeCount}}</text></view>
+    </view>
+  </view>
+  <view wx:else class="empty-state"><view class="empty-title">分享你的第一件作品</view><text>在社区欣赏、收藏和交流纹样设计。</text><view class="btn btn-ghost btn-small" bindtap="goCommunity">浏览社区</view></view>
+</view>

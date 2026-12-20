@@ -1,0 +1,28 @@
+<view class="page-wrap community">
+  <view class="community-head"><view><view class="page-title">纹友社区</view><view class="subtitle">欣赏创作，交流灵感</view></view><view class="btn btn-primary btn-small" bindtap="publish">＋ 发布作品</view></view>
+  <view class="feed-tabs"><view wx:for="{{tabs}}" wx:key="key" class="{{filter === item.key ? 'active' : ''}}" data-key="{{item.key}}" bindtap="select">{{item.name}}</view></view>
+  <view wx:if="{{filter === ''}}" class="challenge-banner" bindtap="goChallenges"><image src="/images/featured/zj.jpg" mode="aspectFill"/><view class="challenge-banner-copy"><view>创意挑战</view><text>选主题 · 创作 · 交流纹样故事</text></view><text class="challenge-arrow">›</text></view>
+  <block wx:if="{{filter === 'challenge'}}">
+    <view class="challenge-intro"><view class="section-title">当前创意主题</view><text class="muted">参与后完成作品并发布，即可计入挑战成果。</text></view>
+    <view class="challenge-card card {{selectedChallenge === item.id ? 'challenge-selected' : ''}}" wx:for="{{challenges}}" wx:key="id">
+      <image class="challenge-cover" src="{{item.cover}}" mode="aspectFill" />
+      <view class="challenge-info"><view class="challenge-meta"><text class="tag">{{item.theme}}</text><text class="complete" wx:if="{{item.submitted}}">✓ 已完成</text><text wx:elif="{{item.joined}}" class="joined">已参加</text></view>
+      <view class="challenge-title">{{item.title}}</view><view class="challenge-description">{{item.desc}}</view><view class="challenge-rule">任务：{{item.rule}}</view>
+      <view class="challenge-count">{{item.joinCount}} 人参与 · {{item.submissionCount}} 件作品 · 完成率 {{item.progress}}%</view>
+      <view class="challenge-progress"><view style="width:{{item.progress}}%"></view></view>
+      <view class="challenge-actions"><view class="btn btn-ghost btn-small" data-id="{{item.id}}" bindtap="viewChallenge">{{selectedChallenge === item.id ? '当前作品列表' : '查看作品'}}</view><view class="btn btn-primary btn-small" data-id="{{item.id}}" bindtap="joinChallenge">{{item.submitted ? '继续创作' : item.joined ? '继续挑战' : '参加挑战'}}</view></view></view>
+    </view>
+    <view wx:if="{{challengeTitle}}" class="section-head challenge-feed-title"><view class="section-title">{{challengeTitle}} · 作品</view></view>
+  </block>
+  <view wx:if="{{loading}}" class="state">正在加载社区作品…</view>
+  <view wx:elif="{{error}}" class="state error" bindtap="load">{{error}} · 点击重试</view>
+  <view wx:elif="{{!posts.length}}" class="empty-state"><view class="empty-title">{{filter === 'favorite' ? '还没有收藏作品' : filter === 'mine' ? '还没有发布作品' : filter === 'challenge' ? '还没有挑战作品' : '第一件作品，等你来分享'}}</view><text>完成纹样创作并保存后，可将作品展示给纹友。</text><view wx:if="{{filter === 'challenge' && selectedChallenge}}" class="btn btn-primary btn-small" data-id="{{selectedChallenge}}" bindtap="joinChallenge">参加该挑战</view><view wx:else class="btn btn-primary btn-small" bindtap="goStudio">去创作</view></view>
+  <view wx:else class="feed">
+    <view class="post-card card" wx:for="{{posts}}" wx:key="id">
+      <view class="post-head" data-id="{{item.id}}" bindtap="open"><view class="avatar">{{item.avatar}}</view><view class="author-info"><view class="author">{{item.author}}</view><text class="muted">{{item.design.elements.length}} 个纹样素材</text></view><text class="section-link">查看 ›</text></view>
+      <view class="feed-art" data-id="{{item.id}}" bindtap="open"><design-art design="{{item.design}}" preview="{{item.previewUrl}}"/></view>
+      <view class="post-body" data-id="{{item.id}}" bindtap="open"><text wx:if="{{item.challengeTitle}}" class="challenge-post-tag" data-id="{{item.challengeId}}" catchtap="viewChallenge">{{item.challengeTitle}}</text><view class="post-title">{{item.title}}</view><view wx:if="{{item.caption}}" class="post-caption">{{item.caption}}</view><view class="post-materials">{{item.design.elements.length}} 个素材 · 查看使用素材 ›</view></view>
+      <view class="reaction-row"><view class="{{item.liked ? 'reacted' : ''}}" data-id="{{item.id}}" data-kind="like" catchtap="react"><text>{{item.liked ? '♥' : '♡'}}</text> {{item.likeCount}} 点赞</view><view class="{{item.favorited ? 'reacted' : ''}}" data-id="{{item.id}}" data-kind="favorite" catchtap="react"><text>{{item.favorited ? '★' : '☆'}}</text> {{item.favoriteCount}} 收藏</view><view data-id="{{item.id}}" bindtap="open"><text>◫</text> {{item.commentCount}} 评论</view></view>
+    </view>
+  </view>
+</view>
